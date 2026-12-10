@@ -1,0 +1,20 @@
+
+config UART_QEMU_CM3_CUSTOM
+	bool "Stellaris serial custom driver"
+	default n
+	depends on DT_HAS_TI_STELLARIS_UART_ENABLED
+	select SERIAL_HAS_DRIVER
+	select SERIAL_SUPPORT_INTERRUPT
+	help
+	  This option enables the Stellaris (qemu cortex-m3) serial custom driver .
+	  This specific driver can be used for the serial hardware
+	  available at the Texas Instruments LM3S6965 board.
+
+config TIVA_SPI_LED
+	bool "TivaC led control SPI device"
+	default n
+	depends on DT_HAS_TIVA_SPI_LED_ENABLED
+	help
+	  Enable driver for the TivaC led control SPI device.
+
+rsource "Kconfig.stm32-custom"

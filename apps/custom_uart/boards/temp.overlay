@@ -1,0 +1,6 @@
+sysclk: system-clock {
+    compatible = "fixed-clock";     /* in dep/zephyr/dts/arm/ti/lm3s6965.dtsi:20 */
+    clock-frequency = < 0xb71b00 >; /* in dep/zephyr/dts/arm/ti/lm3s6965.dtsi:21 */
+    #clock-cells = < 0x0 >;         /* in dep/zephyr/dts/arm/ti/lm3s6965.dtsi:22 */
+    phandle = < 0x2 >;              /* in dep/zephyr/dts/arm/ti/lm3s6965.dtsi:65 */
+};

@@ -1,0 +1,12 @@
+description: TI Qemu Cortex-M3 custom UART
+
+compatible: "ti,qemu-cm3-custom-uart"
+
+include: uart-controller.yaml
+
+properties:
+  reg:
+    required: true
+
+  interrupts:
+    required: true
