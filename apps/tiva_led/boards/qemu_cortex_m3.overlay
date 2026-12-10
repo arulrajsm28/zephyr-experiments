@@ -1,0 +1,10 @@
+/ {
+    aliases {
+        uartsensor = &uart1;
+    };
+};
+
+&uart1 {
+    status = "okay";
+    compatible = "ti,qemu-cm3-custom-uart";
+};

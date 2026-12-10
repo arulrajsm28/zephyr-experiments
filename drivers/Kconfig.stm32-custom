@@ -1,0 +1,40 @@
+# STM32 UART configuration
+
+# Copyright (c) 2016 Open-RnD Sp. z o.o.
+# SPDX-License-Identifier: Apache-2.0
+
+config UART_STM32_CUSTOM
+	bool "STM32 MCU serial driver Custom ARUL"
+	default n
+	depends on DT_HAS_ST_STM32_UART_ENABLED
+	select SERIAL_HAS_DRIVER
+	select SERIAL_SUPPORT_INTERRUPT
+	# the ASYNC implementation requires a DMA controller
+	select SERIAL_SUPPORT_ASYNC \
+		if DT_HAS_ST_STM32_DMA_V1_ENABLED || \
+		   DT_HAS_ST_STM32_DMA_V2_ENABLED || \
+		   DT_HAS_ST_STM32_DMA_V2BIS_ENABLED || \
+		   DT_HAS_ST_STM32U5_DMA_ENABLED
+	select DMA if UART_ASYNC_API
+	select RESET
+	select PINCTRL
+	help
+	  This option enables the UART driver for STM32 family of
+	  processors.
+	  Say y if you wish to use serial port on STM32 MCU.
+
+DT_STM32_DCMI_HAS_DMA := $(dt_nodelabel_has_prop,dcmi,dmas)
+
+config VIDEO_STM32_DCMI_CUSTOM
+	bool "STM32 Digital camera interface (DCMI) driver"
+	default n
+	depends on DT_HAS_ST_STM32_DCMI_ENABLED
+	select PINCTRL
+	select RESET
+	select USE_STM32_HAL_DCMI
+	select USE_STM32_HAL_MDMA if SOC_SERIES_STM32H7X
+	select DMA if $(DT_STM32_DCMI_HAS_DMA)
+	select USE_STM32_HAL_DMA if $(DT_STM32_DCMI_HAS_DMA)
+	select USE_STM32_HAL_DMA_EX if $(DT_STM32_DCMI_HAS_DMA)
+	help
+	  Enable driver for STM32 Digital camera interface periheral.

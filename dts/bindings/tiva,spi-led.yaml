@@ -1,0 +1,10 @@
+description: TivaC led control SPI device
+
+compatible: "tiva,spi-led"
+
+include: ["spi-device.yaml", "led-controller.yaml"]
+
+child-binding:
+  properties:
+    index:
+      required: true
