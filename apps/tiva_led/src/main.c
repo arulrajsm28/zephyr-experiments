@@ -67,23 +67,40 @@ int main()
         return 0;
     }
     
-    // if (!device_is_ready(uart_dev)) {
-    //     printk("UART not ready!\n");
-    //     return 0;
-    // }
-    // if (uart_irq_callback_user_data_set(uart_dev, serial_cb, NULL) < 0) {
-    //     return -ENOTSUP;
-    // }
-    // uart_irq_rx_enable(uart_dev);
-    // printk("System ready. Write something on UART1...\n");
+    if (!device_is_ready(uart_dev)) {
+        printk("UART not ready!\n");
+        return 0;
+    }
+    if (uart_irq_callback_user_data_set(uart_dev, serial_cb, NULL) < 0) {
+        return -ENOTSUP;
+    }
+    uart_irq_rx_enable(uart_dev);
+    printk("System ready. Write something on UART1...\n");
 
-    // uint8_t byte;
+    uint8_t byte;
     /* Echo from the thread context */
-    // while (1) {
-    //     if (k_msgq_get(&rx_queue, &byte, K_FOREVER) == 0) {
-    //         uart_poll_out(uart_dev, byte);
-    //     }
-    // }
+    while (1) {
+        if (k_msgq_get(&rx_queue, &byte, K_FOREVER) == 0) {
+            uart_poll_out(uart_dev, byte);
+            printk("rex: %c\n", byte);
+            switch (byte) {
+                case '1':
+                    printk("Led Off command send \n");
+                    led_off(tiva_spi_dev, 0);
+                    break;
+                case '2':
+                    printk("Led On command send \n");
+                    led_on(tiva_spi_dev, 0);
+                    break;
+                case '3':
+                    printk("Led blink command send \n");
+                    led_blink(tiva_spi_dev, 0, 0, 0);
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
 
 
     // while (1) {
@@ -94,11 +111,11 @@ int main()
     //     k_sleep(K_MSEC(500));
     // }
 
-    printk("Led On command send \n");
-    led_on(tiva_spi_dev, 0);
-    k_sleep(K_MSEC(5000));
-    printk("Led OFF command send \n");
-    led_off(tiva_spi_dev, 0);
+    // printk("Led On command send \n");
+    // led_on(tiva_spi_dev, 0);
+    // k_sleep(K_MSEC(5000));
+    // printk("Led OFF command send \n");
+    // led_off(tiva_spi_dev, 0);
 
     return 0;
 }

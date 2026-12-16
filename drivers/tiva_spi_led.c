@@ -15,6 +15,7 @@ struct tiva_spi_config {
 int tiva_spi_led_on (const struct device *dev, uint32_t led)
 {
     const struct tiva_spi_config *config = dev->config;
+    printk("tiva_spi_led_on\n");
 
     uint8_t led_md = LED_ON_CMD;
     const struct spi_buf tx_buf = {
@@ -26,7 +27,6 @@ int tiva_spi_led_on (const struct device *dev, uint32_t led)
 		.count = 1,
 	};
     
-    printk("tiva_spi_led_on\n");
     
     spi_write_dt(&config->spi, &tx);
     return 0;
@@ -50,9 +50,28 @@ int tiva_spi_led_off (const struct device *dev, uint32_t led)
     return 0;
 }
 
+int tiva_spi_led_blink(const struct device *dev, uint32_t led,
+			     uint32_t delay_on, uint32_t delay_off)
+{
+    const struct tiva_spi_config *config = dev->config;
+    printk("tiva_spi_led_blink\n");
+
+    uint8_t led_md = LED_BLINK_CMD;
+    const struct spi_buf tx_buf = {
+		.buf = &led_md,
+		.len = 1,
+	};
+	const struct spi_buf_set tx = {
+		.buffers = &tx_buf,
+		.count = 1,
+	};
+    spi_write_dt(&config->spi, &tx);
+    return 0;
+}
 static DEVICE_API(led, tiva_spi_led_api) = {
     .on = tiva_spi_led_on,
-    .off = tiva_spi_led_off
+    .off = tiva_spi_led_off,
+    .blink = tiva_spi_led_blink,
 };
 
 static int tiva_spi_init(const struct device *dev)

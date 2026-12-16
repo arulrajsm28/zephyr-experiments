@@ -1,0 +1,72 @@
+/ {
+    aliases {
+        uartsensor = &usart2;
+        tivaledspi = &tiva_led;
+    };
+
+    soc {
+        dcmi: dcmi@4202C000 {
+            compatible = "st,stm32-dcmi-custom";
+            reg = <0x4202C000 0x400>;
+            interrupts = <119 0>;
+            interrupt-names = "dcmi";
+            clocks = <&rcc STM32_CLOCK(AHB2, 0)>;
+            dmas = <&gpdma1 1 86 (STM32_DMA_PERIPH_TO_MEMORY | STM32_DMA_PERIPH_NO_INC |
+                        STM32_DMA_MEM_INC | STM32_DMA_PERIPH_32BITS |
+                        STM32_DMA_MEM_32BITS |
+                        STM32_DMA_PRIORITY_HIGH)>;
+            pinctrl-0 = <&dcmi_d0_pc6 &dcmi_d1_pc7 &dcmi_d2_pc8 &dcmi_d3_pc9
+                    &dcmi_d4_pc11 &dcmi_d5_pb6 &dcmi_d6_pb8 &dcmi_d7_pb9
+                    &dcmi_pixclk_pa6 &dcmi_hsync_pa4 &dcmi_vsync_pb7>;
+	        pinctrl-names = "default";
+            status = "okay";
+
+            port {
+                dcmi_ep_in: endpoint {
+                    remote-endpoint-label = "ov7670_ep_out";
+                    bus-width = <8>;
+                    hsync-active = <1>;
+                    vsync-active = <1>;
+                    pclk-sample = <1>;
+                };
+            };
+        };
+    };
+};
+
+&spi1 {
+    status =  "okay";
+
+    tiva_led: tiva_led@0 {
+        compatible = "tiva,spi-led";
+        reg = <0>;
+        spi-max-frequency = <1000000>;
+    };
+};
+
+&usart1 {
+    status = "okay";
+};
+
+&usart2 {
+    compatible = "st,stm32-uart-custom";
+    status = "okay";
+};
+
+&i2c1 {
+    status = "okay";
+
+    ov7670: ov7670@21 {
+        compatible = "ovti,ov7670";
+        reg = <0x21>;
+        reset-gpios = <&dvp_20pin_connector DVP_20PIN_PEN GPIO_ACTIVE_HIGH>;
+		pwdn-gpios = <&dvp_20pin_connector DVP_20PIN_PDN GPIO_ACTIVE_HIGH>;
+		status = "okay";
+
+        port {
+			ov7670_ep_out: endpoint {
+				remote-endpoint-label = "dcmi_ep_in";
+			};
+		};
+    };
+};
