@@ -227,3 +227,5 @@ typedef struct  __DCMI_HandleTypeDef
 #endif  /* USE_HAL_DCMI_REGISTER_CALLBACKS */
 } DCMI_HandleTypeDef;
 
+
+#define __HAL_DCMI_ENABLE_IT(__HANDLE__, __INTERRUPT__) ((__HANDLE__)->Instance->IER |= (__INTERRUPT__))
